@@ -1,13 +1,33 @@
 # From Imagining Questions to Imagining Tools
 
-**Constructing Executable World Models Before the Question Is Known**
+**Building Executable World Models for Simulation Question Answering**
 
 Ashraf Abdul-Muumin · Yuxin Zi · Kaushik Roy  
 University of Alabama and HPE Labs
 
 [Interactive project website](https://kauroy1994.github.io/imagine-tools/) · [Evaluation protocol](PROTOCOL.md) · [Paired estimates](results/paired.csv) · [Study data](docs/study.json.gz)
 
-An agent observes a scenario and has a limited budget for acquiring operations. What should it prepare to predict before it knows the question? We compare ranking tools by development frequency, selecting them directly, imagining questions, and proposing new tools guided by imagined questions.
+## Why use imagination in simulation QA?
+
+A simulator can verify both where two objects end up and whether they collided along the way. A world model that predicts their final positions may leave the collision question unanswered. Which computations should an agent prepare when it has seen the scenario but does not yet know what someone will ask?
+
+The agent can add at most **K tools** to its initial set before seeing the question or answer choices. Preparing a specialized tool can displace a frequently needed one. We test two ways to make this decision.
+
+1. **Question imagination.** Generate plausible questions, identify the operations they require, and rank existing tools. Compare ImagineQ with Direct to test whether explicitly imagining questions improves QA accuracy. Frequency provides a benchmark based on past demand.
+2. **Question-guided tool imagination.** When a computation appears missing, specify it for an imagined question. A separate call receives that question and implements the proposed rule. Compare ImagineTool with ImagineQ to test whether permitting construction helps. Since the ranking can also change, trace direct tool use separately.
+
+[Try the two-question illustration](https://kauroy1994.github.io/imagine-tools/) · [Compare policies](https://kauroy1994.github.io/imagine-tools/#explore) · [Inspect proposal revisions](results/revisions.csv)
+
+## Findings
+
+| Question | Evidence |
+| --- | --- |
+| Does imagining questions improve selection? | With fallback allowed across positive budgets, Frequency led in all 12 model–environment comparisons. ImagineQ exceeded Direct in two. Both 95% intervals included zero. |
+| Can agents construct tools that pass validation? | Of 3,158 proposals, 30 passed and 22 ran on the evaluation case. Of 3,128 rejections, 1,730 final programs ran without reported errors but answered no validation questions. |
+| Does revision overcome insufficient coverage? | None of the 1,166 proposals initially rejected for insufficient coverage passed after revision. These records cannot distinguish an overly restrictive rule from a lack of applicable examples. |
+| When does a new tool supply the answer? | Generated tools supplied four correct answers across two distinct questions. ImagineQ answered all four correctly with fallback allowed and abstained on all four when fallback was withheld. |
+
+The 665,280 recorded scores cover 990 questions from 574 source groups. Repeated evaluations share questions. The analysis resamples source groups to preserve that dependence.
 
 ## Reproduce the results
 
@@ -30,12 +50,6 @@ For the fast integrity check and all counts without bootstrap intervals, use `py
 | What happens under a particular budget or prompt? | settings.csv | Correct, wrong, abstained and format counts by configuration. |
 
 The [project site](https://kauroy1994.github.io/imagine-tools/#explore) lets you inspect these conditions without installing Python. To preview locally run `python -m http.server 8000 --directory docs` and open http://localhost:8000/.
-
-## What the records establish
-
-* 990 questions from 574 groups yield 665,280 recorded scores across policies and conditions. Repeated scores share questions.
-* Of 3,158 proposals, 30 pass, 22 run on their evaluation case, and four directly answer. These four instances cover two questions.
-* Of 3,128 rejections, 1,730 final programs return no validation answers without a reported error. A silent program and a validation set lacking relevant examples can produce the same counts.
 
 ## Release scope
 

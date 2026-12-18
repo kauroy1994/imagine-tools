@@ -1,6 +1,22 @@
 # Evaluation protocol and release schema
 
-## Task
+## Simulation question answering
+
+An agent observes a simulated scenario and prepares tools before the evaluation question arrives. The question specifies which property of the outcome the agent must predict. We score the answer against the simulation reference.
+
+For a fixed feasible toolset $T$, information $I$ available at acquisition, and fallback condition $b$, expected QA accuracy is
+
+$
+V_b(T \mid I) = \sum_q \Pr(q \mid I)\,a_b(T,q,I).
+$
+
+Here $a_b$ is the probability of a correct answer to question $q$ given $I$ and the fixed toolset. Question imagination expresses possible demand through examples of questions. The agent does not estimate the probabilities in this equation. Tool imagination lets it propose a missing operation for a particular imagined question. Each validated addition uses the same budget as a catalog tool.
+
+**Selection comparison.** ImagineQ minus Direct measures the change in accuracy with explicit question imagination. Frequency ranks tools using development demand. It does not condition its ranking on the scenario.
+
+**Construction comparison.** ImagineTool minus ImagineQ measures the effect of allowing new proposals on the full policy, including changes to the selection of existing tools. The planner can produce a question and a specification together. The constructor receives the linked question verbatim in a separate call. We checked this link for all 3,158 proposals. Direct-use flags identify which answers actually came from generated tools.
+
+## Evaluation scenarios
 
 A source group is a crafting trajectory, science task variation, scene or physical trajectory. A fixed starting set contains half the catalog (round ties to even), selected by sorting SHA-256 digests of compact, sorted-key JSON with keys dataset, group, op, seed (41). We match starting sets within groups. The agent can add K operations before receiving the question or choices. The catalog may include an answering operation.
 
@@ -11,7 +27,7 @@ A source group is a crafting trajectory, science task variation, scene or physic
 | CLEVRER | 200 / 100 | 6 / 12 | Object properties and first and last two frames of the observed first quarter. Predict a choice set or normalized text. |
 | SimPhysQA | 100 / 50 | 3 / 6 arm, 4 / 7 load | First 0.2 s endpoint measurements, controller and scheduled events. Predict a Boolean or numerical target using the question's tolerances. |
 
-The discrete tasks use [NeSyS transitions](https://huggingface.co/datasets/cindermond/nesys-world-model-benchmark). CLEVRER uses [structured scene data](https://clevrer.csail.mit.edu/). SimPhysQA uses project trajectories with 75 fit, 25 development and 25 evaluation groups per physical system.
+The discrete tasks use [NeSyS transitions](https://huggingface.co/datasets/cindermond/nesys-world-model-benchmark). CLEVRER uses [structured scene data](https://clevrer.csail.mit.edu/). SimPhysQA (Yuxin Zi, *SimPhysQA: Evidence-Bound Language Annotation of Physical Simulations for Grounded Scientific Question Answering*, 2026, manuscript under review) uses project trajectories with 75 fit, 25 development and 25 evaluation groups per physical system.
 
 ## Four policies
 
