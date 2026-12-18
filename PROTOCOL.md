@@ -6,9 +6,9 @@ An agent observes a simulated scenario and prepares tools before the evaluation 
 
 For a fixed feasible toolset $T$, information $I$ available at acquisition, and fallback condition $b$, expected QA accuracy is
 
-$
+```math
 V_b(T \mid I) = \sum_q \Pr(q \mid I)\,a_b(T,q,I).
-$
+```
 
 Here $a_b$ is the probability of a correct answer to question $q$ given $I$ and the fixed toolset. Question imagination expresses possible demand through examples of questions. The agent does not estimate the probabilities in this equation. Tool imagination lets it propose a missing operation for a particular imagined question. Each validated addition uses the same budget as a catalog tool.
 
