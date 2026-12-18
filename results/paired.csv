@@ -1,0 +1,29 @@
+model,gate,comparison,domain,n,net_correct,delta_pp,lo_pp,hi_pp
+gpt-4.1,fallback_allowed,Q-D,CLEVRER,4800,-186,-3.875,-5.292,-2.479
+gpt-4.1,fallback_allowed,Q-D,Plancraft,11904,-154,-1.294,-1.927,-0.67
+gpt-4.1,fallback_allowed,Q-D,ScienceWorld,4656,34,0.73,-0.58,2.094
+gpt-4.1,fallback_allowed,Q-D,SimPhysQA,2400,12,0.5,-0.167,1.417
+gpt-4.1,fallback_allowed,T-Q,CLEVRER,4800,-2,-0.042,-0.792,0.833
+gpt-4.1,fallback_allowed,T-Q,Plancraft,11904,-33,-0.277,-1.055,0.486
+gpt-4.1,fallback_allowed,T-Q,ScienceWorld,4656,103,2.212,0.128,4.338
+gpt-4.1,fallback_allowed,T-Q,SimPhysQA,2400,-30,-1.25,-3.167,-0.083
+gpt-4.1,fallback_allowed,rejected T-Q,pooled,938,-17,-1.812,-3.959,0.212
+gpt-4.1,abstain_on_fallback,rejected T-Q,pooled,938,-22,-2.345,-4.646,-0.428
+gpt-4.1-mini,fallback_allowed,Q-D,CLEVRER,4800,-359,-7.479,-9.333,-5.75
+gpt-4.1-mini,fallback_allowed,Q-D,Plancraft,11904,-480,-4.032,-4.882,-3.205
+gpt-4.1-mini,fallback_allowed,Q-D,ScienceWorld,4656,-173,-3.716,-5.043,-2.452
+gpt-4.1-mini,fallback_allowed,Q-D,SimPhysQA,2400,-60,-2.5,-4.667,-0.583
+gpt-4.1-mini,fallback_allowed,T-Q,CLEVRER,4800,122,2.542,1.188,4.062
+gpt-4.1-mini,fallback_allowed,T-Q,Plancraft,11904,21,0.176,-0.805,1.096
+gpt-4.1-mini,fallback_allowed,T-Q,ScienceWorld,4656,48,1.031,-1.224,3.229
+gpt-4.1-mini,fallback_allowed,T-Q,SimPhysQA,2400,-18,-0.75,-3.5,1.917
+llama-3.3-70b,fallback_allowed,Q-D,CLEVRER,4800,-516,-10.75,-13.375,-8.479
+llama-3.3-70b,fallback_allowed,Q-D,Plancraft,11904,-1765,-14.827,-16.84,-12.889
+llama-3.3-70b,fallback_allowed,Q-D,ScienceWorld,4656,-719,-15.442,-18.583,-12.392
+llama-3.3-70b,fallback_allowed,Q-D,SimPhysQA,2400,-500,-20.833,-26.75,-15.0
+llama-3.3-70b,fallback_allowed,T-Q,CLEVRER,4800,-17,-0.354,-1.646,0.854
+llama-3.3-70b,fallback_allowed,T-Q,Plancraft,11904,438,3.679,2.371,4.936
+llama-3.3-70b,fallback_allowed,T-Q,ScienceWorld,4656,382,8.204,6.347,10.253
+llama-3.3-70b,fallback_allowed,T-Q,SimPhysQA,2400,0,0.0,-3.5,3.417
+llama-3.3-70b,fallback_allowed,rejected T-Q,pooled,418,-5,-1.196,-5.556,2.97
+llama-3.3-70b,abstain_on_fallback,rejected T-Q,pooled,418,-16,-3.828,-6.03,-1.852
