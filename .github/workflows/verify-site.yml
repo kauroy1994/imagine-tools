@@ -1,0 +1,41 @@
+name: Check published evidence and interactions
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'tests/**', 'audit.py', 'reproduce.py', 'results/**', 'checksums.json', '.github/workflows/verify-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: Verify ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            os: ubuntu-latest
+          - engine: firefox
+            os: ubuntu-latest
+          - engine: webkit
+            os: ubuntu-latest
+          - engine: msedge
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original outcomes and public replay tables
+        if: matrix.engine == 'chromium'
+        run: |
+          python3 reproduce.py --draws 0
+          python3 audit.py
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - if: matrix.engine != 'msedge'
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/smoke.cjs ${{ matrix.engine }}
