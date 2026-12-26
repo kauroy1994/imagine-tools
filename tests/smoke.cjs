@@ -3,12 +3,12 @@ const assert=require('node:assert/strict');
 const url=process.env.SITE_URL||require('url').pathToFileURL(require('path').resolve(__dirname,'../docs/index.html')).href;
 (async()=>{
  const engine=process.argv[2]||'chromium';
- const browser=await ({firefox,webkit,chromium}[engine]||chromium).launch({headless:true,...(['chrome','msedge'].includes(engine)?{channel:engine,args:['--disable-gpu','--disable-breakpad','--no-first-run']}: {})});
+ const launch=()=>({firefox,webkit,chromium}[engine]||chromium).launch({headless:true,...(['chrome','msedge'].includes(engine)?{channel:engine,args:['--disable-gpu','--disable-breakpad','--no-first-run']}: {})});
+ let browser=await launch();
  try{
- // Keep a tab open between contexts so Edge does not exit after the last tab closes.
- if(engine==='msedge')await browser.newPage();
  const errors=[];
  for (const [width,height] of [[1440,960],[390,844],[320,568],[768,1024],[1024,768],[1920,1080],[844,390],[1280,800],[360,740]]){
+ if(!browser)browser=await launch();
  const page=await browser.newPage({viewport:{width,height},hasTouch:width<=860,reducedMotion:width===390?'reduce':'no-preference'});
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
  await page.goto(url,{waitUntil:'load'});page.setDefaultTimeout(12000);
@@ -60,8 +60,10 @@ const url=process.env.SITE_URL||require('url').pathToFileURL(require('path').res
  return visits;
  });console.log('Views tested',all);
  }
- await page.close();
+ // Isolate Windows Edge profiles between viewport sizes.
+ if(engine==='msedge'){await browser.close();browser=null}
+ else await page.close();
  }
  assert.deepEqual(errors,[]);
- }finally{await browser.close()}
+ }finally{if(browser)await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

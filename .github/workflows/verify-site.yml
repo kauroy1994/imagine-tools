@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    name: Verify ${{ matrix.engine }}
+    name: Verify ${{ matrix.engine }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -16,6 +16,8 @@ jobs:
           - engine: chromium
             os: ubuntu-24.04
           - engine: firefox
+            os: ubuntu-24.04
+          - engine: webkit
             os: ubuntu-24.04
           - engine: webkit
             os: macos-15
