@@ -1,0 +1,18 @@
+{
+  "docs/study.json.gz": "250fa8037889ca684a5ae98b23a58aca2f689c73f8f56551aea7bd5cd8cd0d3b",
+  "results/paired.csv": "c5d0ad01ef17aa11d984e38be2e3f459d1e6e1702ddc007b651350f4abb0c302",
+  "docs/replay_results/applicability.csv": "4413d41f634471ca59220bda8de7b98435066a865d4ebb5c8cd7c10ffdb79346",
+  "docs/replay_results/attempt_outcomes.csv": "2ab590d53471e3c8662e2f6f7e8d7d57e8e99a6016c4b6167fd157df8acfa318",
+  "docs/replay_results/clevrer.csv": "652a3a716fad2038905e050e3572bdc00f326757a46b138f15d710d0b0908387",
+  "docs/replay_results/failure_transitions.csv": "c82133d569b6659fb0d7c0a2602df8fdfc9047960e64d441f02f0ad765260026",
+  "docs/replay_results/historical_costs.csv": "e114855c705dd0c50acaed8ab1f386ac2f80613f797c30995206b3379881b051",
+  "docs/replay_results/qa.csv": "338cbac5480a4bb58a6ec71f4fb6723f86a728b3ef73307f112916c1c2fdde0d",
+  "docs/replay_results/qa_intervals.csv": "3497757b9cef3aea77ecfd7d9c431e5673614bc590944f222ba02b0905f23e35",
+  "docs/replay_results/recovery.csv": "06d9a35a946d3bc6e2a5a73dc7681e339e4f4e57ba3213249aa5863a93dd5c6b",
+  "docs/replay_results/recovery_intervals.csv": "16df15fe98334322a3745e4a2de3572fc6c66d5a8643a1dfbb652d6d1fd27585",
+  "docs/replay_results/replacement.csv": "d62537464590bf317ee48b50d2332615ab312416c663a5c2d60cfa7b58848dd0",
+  "docs/replay_results/sensitivity.csv": "1623a49e7dc2bbc2b4932fbae90f39a914dfcfb6b774f9f7ee78bd4cb690e263",
+  "docs/replay_results/transitions.csv": "daeb3a8dab86e77c079719da03a53c986141e43e5793582349239650a472ab30",
+  "docs/replay_results/unique_questions.csv": "0cea2dd5693b25f9733b002b5acb7750d6677c052c46da1f762a5cf0e45c25e5",
+  "docs/replay_results/verification.csv": "895cb4b6d3edacec6defc4cbb2d3f1c28ffb24c294e88c4eeedd080ed34e111b"
+}

@@ -1,0 +1,10 @@
+arm,replaced_fallback,original,replayed,n
+Qwen,0,A,C,10
+Qwen,1,A,C,2
+Qwen,1,C,C,18
+Qwen,1,W,C,24
+Codex,0,A,C,94
+Codex,1,A,C,70
+Codex,1,C,C,110
+Codex,1,W,C,154
+Codex,1,W,W,4

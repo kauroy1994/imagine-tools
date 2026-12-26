@@ -1,0 +1,11 @@
+domain,constructor,rejected,recovered,applicable,used,correct_used,gain_allowed,gain_strict
+all,Codex,3128,1412,682,432,428,318,428
+all,Qwen,3128,106,62,54,54,36,54
+Plancraft,Codex,1356,1150,576,372,372,290,372
+Plancraft,Qwen,1356,62,48,40,40,32,40
+ScienceWorld,Codex,972,130,50,34,30,16,30
+ScienceWorld,Qwen,972,20,12,12,12,2,12
+CLEVRER,Codex,492,0,0,0,0,0,0
+CLEVRER,Qwen,492,0,0,0,0,0,0
+SimPhysQA,Codex,308,132,56,26,26,12,26
+SimPhysQA,Qwen,308,24,2,2,2,2,2

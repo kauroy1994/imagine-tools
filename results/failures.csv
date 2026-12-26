@@ -1,0 +1,9 @@
+domain,planner,load,error,mixed,probe_wrong,validation_wrong,zero,few
+Plancraft,gpt-4.1,2,0,0,68,0,146,4
+Plancraft,llama-3.3-70b,15,77,16,409,3,616,0
+ScienceWorld,gpt-4.1,14,0,4,122,10,200,6
+ScienceWorld,llama-3.3-70b,8,240,6,65,4,288,5
+CLEVRER,gpt-4.1,0,0,0,28,0,248,0
+CLEVRER,llama-3.3-70b,7,16,10,55,0,128,0
+SimPhysQA,gpt-4.1,0,0,0,24,0,96,0
+SimPhysQA,llama-3.3-70b,6,25,17,132,0,8,0

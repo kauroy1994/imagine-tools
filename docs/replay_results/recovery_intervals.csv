@@ -1,0 +1,11 @@
+unit,dataset,n,gap_pp,lo,hi
+occurrence,all,3128,41.75192,39.46755,44.04453
+prompt,all,1356,45.72271,43.45019,48.00505
+occurrence,Plancraft,1356,80.23599,76.9475,83.41234
+prompt,Plancraft,670,80.29851,77.00613,83.45761
+occurrence,ScienceWorld,972,11.31687,7.53138,15.625
+prompt,ScienceWorld,486,11.31687,7.53138,15.625
+occurrence,CLEVRER,492,0.0,0.0,0.0
+prompt,CLEVRER,123,0.0,0.0,0.0
+occurrence,SimPhysQA,308,35.06494,21.62162,48.75
+prompt,SimPhysQA,77,35.06494,21.62162,48.75

@@ -1,45 +1,118 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>From Imagining Questions to Imagining Tools</title>
-<meta name="description" content="Building Executable World Models for Simulation Question Answering. Explore question imagination and executable tool construction across 990 simulation questions.">
-<link rel="stylesheet" href="style.css?v=5d74efa"><script defer src="explore.js?v=5d74efa"></script></head>
-<body><header><div class="wrap nav"><a href="#top" class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 4H27M15 4L6 20M15 4L24 20M6 20 Q15 27 24 20" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="6" cy="20" r="4" fill="#9e1b32"/><circle cx="24" cy="20" r="4" fill="#13665e"/></svg>ImagineTools</a><nav><a href="#study">Study</a><a href="#explore">Explorer</a><a href="#evidence">Findings</a><a href="https://github.com/kauroy1994/imagine-tools">GitHub ↗</a></nav></div></header>
-<main id="top"><div class="wrap hero"><div>
-<div class="label">Simulation QA &nbsp; / &nbsp; World models</div>
-<h1>From Imagining Questions to <em>Imagining Tools</em></h1>
-<p class="sub">Building Executable World Models for Simulation Question Answering</p>
-<p class="people">Ashraf Abdul-Muumin<sup>2</sup> · Yuxin Zi<sup>1</sup> · Kaushik Roy<sup>2</sup></p>
-<p class="small"><sup>1</sup> HPE Labs &nbsp;&nbsp; <sup>2</sup> University of Alabama</p>
-<div class="buttons"><a class="primary" href="#explore">Explore results ↓</a><a href="https://github.com/kauroy1994/imagine-tools#reproduce-the-results">Reproduce the analysis ↗</a></div></div>
-<figure class="scene"><svg viewBox="0 0 480 284" role="img" aria-label="Two simulated spheres approach, touch, then move apart. Their final positions alone do not show whether they touched.">
-<defs><pattern id="field" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c8d7d2"/></pattern>
-<radialGradient id="ball0" cx=".33" cy=".27" r=".8"><stop stop-color="#a1ded4"/><stop offset=".55" stop-color="#11766e"/><stop offset="1" stop-color="#123d40"/></radialGradient><radialGradient id="ball1" cx=".33" cy=".27" r=".8"><stop stop-color="#f0a098"/><stop offset=".55" stop-color="#a11a3a"/><stop offset="1" stop-color="#59152b"/></radialGradient></defs>
-<rect width="480" height="284" fill="url(#field)"/><g font-family="monospace" font-size="12" fill="#284d49"><text x="20" y="28">SIMULATION QA</text><text x="460" y="28" text-anchor="end">ILLUSTRATIVE CASE</text></g>
-<g stroke="#9eb8ae" stroke-dasharray="3 4"><path d="M160 57V227M320 57V227"/></g>
-<g font-size="15" font-weight="bold" text-anchor="middle" fill="#173e41"><text x="80" y="75">Observed</text><text x="240" y="75">During motion</text><text x="400" y="75">Final state</text></g>
-<g class="moment m0"><rect x="7" y="90" width="146" height="116" rx="10" fill="white" stroke="#95b0a8"/><path d="M17 148h126" stroke="#b6c7c4" stroke-dasharray="3 4"/><circle cx="32" cy="148" r="19" fill="url(#ball0)"/><circle cx="128" cy="148" r="19" fill="url(#ball1)"/><path d="M56 148h16l-5 -5m5 5 -5 5M104 148H88l5 -5m-5 5 5 5" stroke="#36585a" stroke-width="2" fill="none"/></g><g class="moment m1"><rect x="167" y="90" width="146" height="116" rx="10" fill="white" stroke="#95b0a8"/><path d="M177 148h126" stroke="#b6c7c4" stroke-dasharray="3 4"/><circle cx="221" cy="148" r="19" fill="url(#ball0)"/><circle cx="259" cy="148" r="19" fill="url(#ball1)"/><path d="M240 112V132M240 164V184" stroke="#991e36" stroke-width="2"/></g><g class="moment m2"><rect x="327" y="90" width="146" height="116" rx="10" fill="white" stroke="#95b0a8"/><path d="M337 148h126" stroke="#b6c7c4" stroke-dasharray="3 4"/><circle cx="358" cy="148" r="19" fill="url(#ball0)"/><circle cx="442" cy="148" r="19" fill="url(#ball1)"/><path d="M358 175v8m0 -4h84m0 -4v8" stroke="#315d60" stroke-width="2"/></g>
-<path d="M14 244H463l-6 -5m6 5 -6 5" fill="none" stroke="#537571" stroke-width="1.4"/><text x="237" y="266" font-size="13" fill="#375f5a" text-anchor="middle">Simulated time</text></svg>
-<figcaption><div class="label">Try an imagined question</div><div class="choices"><button aria-pressed="true" id="position">How far apart at the end?</button><button aria-pressed="false" id="contact">Did they touch?</button></div><p id="reason" aria-live="polite">Use a position readout. Compute the distance between the two centers at the final instant.</p></figcaption></figure></div>
-<section class="band" id="study"><div class="wrap"><div class="label">01 &nbsp; / &nbsp; Problem</div><h2>What should an agent prepare to predict?</h2>
-<p class="lead">In simulation question answering (QA), an agent observes part of a scenario and predicts an outcome that the simulator can verify. A route planner might need to know where two objects end up, or whether they collide in transit. Knowing the destination alone cannot establish that the route was safe.</p>
-<p class="lead">Seeing the question can reveal which calculation to perform. We ask whether the agent can anticipate that need. It must commit to at most <em>K</em> additional tools before seeing the question or answer choices. Each specialized tool can displace one that answers more common questions.</p>
-<div class="steps"><article><b>01</b><h3>Imagine questions</h3><p>What might someone ask about the scenario? The agent imagines one to three questions and links each to the operations it expects to need. Converging paths might suggest a question about contact.</p></article><article><b>02</b><h3>Imagine executable tools</h3><p>What if the catalog lacks a contact test? The agent can specify a missing rule. A separate model call receives the imagined question and implements the rule as a program. Only validated programs can join the toolset.</p></article><article><b>03</b><h3>Answer the actual question</h3><p>The agent now sees the question. If its fixed tools cannot answer, it can use a fallback predictor when allowed. We track both answer accuracy and which operation supplied the answer.</p></article></div></div></section>
-<section id="explore" class="wrap"><div class="label">02 &nbsp; / &nbsp; Interactive results</div><h2>Does imagination improve QA accuracy?</h2>
-<p><strong>Frequency</strong> selects the tools most often required in development. <strong>Direct</strong> selects from the scenario and catalog. <strong>ImagineQ</strong> adds imagined questions. <strong>ImagineTool</strong> also permits new programs. Each bar counts correct answers over all evaluations, including abstentions and format errors.</p>
-<form id="controls"><label>Environment<select id="domain"><option>Plancraft</option><option selected>ScienceWorld</option><option>CLEVRER</option><option>SimPhysQA</option></select></label>
-<label>Language model<select id="model"><option>GPT-4.1</option><option>GPT-4.1 mini</option><option>Llama 3.3 70B</option></select></label>
-<label>Tool budget<select id="budget"><option value="positive">All positive budgets</option><option value="full">Including zero</option><option value="0">K = 0</option><option value="1">K = 1</option><option value="2">K = 2</option><option value="3">K = 3</option><option value="4">K = 4</option><option value="5">K = 6</option><option value="6">K = 10</option></select></label>
-<label>Fallback<select id="gate"><option>Allowed</option><option>Withheld</option></select></label>
-<label>Guidance<select id="prompt"><option>All conditions</option><option>None</option><option>Acquisition</option><option>Answering</option><option>Both</option></select></label></form>
-<div id="panel" aria-live="polite"><p id="sample">Loading the study data…</p><div id="bars"></div><div class="gains" id="gains"></div><p id="contrast"></p></div>
-<details><summary>See exact counts and policy definitions</summary><div class="scroll"><table><thead><tr><th>Policy</th><th>Correct</th><th>Wrong</th><th>Abstained</th><th>Format errors</th></tr></thead><tbody id="counts"></tbody></table></div>
-<p>Withholding fallback scores recorded fallback responses as abstentions while preserving the plan. Allowing new tools can also change which existing tools the agent chooses. A difference in accuracy therefore measures the policy change as a whole.</p></details>
-<div class="buttons"><button id="csv" disabled>Download selection ↓</button><button id="reset">Reset filters</button></div></section>
-<section id="evidence" class="band"><div class="wrap"><div class="label">03 &nbsp; / &nbsp; Evidence</div><h2>What did imagination contribute?</h2><p class="lead"><strong>Question imagination.</strong> Across the six positive budgets and four guidance conditions with fallback allowed, Frequency led in all 12 model–environment comparisons. ImagineQ exceeded Direct in two, both with GPT-4.1. The 95% intervals for both gains included zero.</p><h3>From proposed tools to correct answers</h3><p>Across all proposal records, a tool had to pass validation, run on the evaluation case and supply the answer to count as a direct use.</p>
-<div class="stats"><div>3,158<small>Proposed</small></div><div>30<small>Passed validation</small></div><div>22<small>Executed</small></div><div>4<small>Supplied correct answers</small></div></div>
-<p>The four correct uses cover two distinct questions, each evaluated under two instruction settings. A smelting rule checked inventory changes. A second tool matched greenhouse door states to candidate observations. ImagineQ answered all four correctly with fallback and abstained on all four without it.</p>
-<div class="split"><div><h3>Why did 3,128 proposals fail?</h3><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div><ul><li>Insufficient coverage <strong>1,745</strong></li><li>Incorrect predictions <strong>920</strong></li><li>Implementation failures <strong>463</strong></li></ul></div>
-<div><h3>Can feedback restore coverage?</h3><p>Of the rejected proposals, 1,730 ran without reported errors but answered zero validation examples on their last attempt. Of the 1,166 proposals initially rejected for insufficient coverage, none passed after revision. The records alone cannot tell us whether a rule was overly restrictive or whether the validation set lacked relevant inputs.</p></div></div></div></section>
-<section class="wrap" id="reproduce"><div class="label">04 &nbsp; / &nbsp; Reproducibility</div><h2>Check the evidence</h2><p>Recalculate accuracy, proposal outcomes and paired intervals from the recorded data using Python’s standard library. The release covers 990 questions from 574 source groups. Repeated evaluations share source scenarios.</p>
-<div class="buttons"><a class="primary" href="https://github.com/kauroy1994/imagine-tools">View repository ↗</a><a href="study.json.gz" download>Download study data ↓</a><a href="https://github.com/kauroy1994/imagine-tools/blob/main/PROTOCOL.md">Read protocol ↗</a></div></section>
-</main><footer><div class="wrap">ImagineTools &nbsp; / &nbsp; HPE Labs · University of Alabama</div></footer></body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Imagining Questions to Imagining Tools · Simulation QA</title>
+<meta name="description" content="Explore how agents build executable world models before seeing a question. Compare acquisition policies, reconstruct rejected tools and audit paired replay on 990 questions.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=26r1">
+<script defer src="evidence.js?v=26r1"></script><script defer src="explore.js?v=26r1"></script>
+</head><body id="top">
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img alt="" width="36" height="36" src="mark.svg">ImagineTools</a>
+<button id="menu" aria-controls="nav" aria-expanded="false" class="quiet">Menu ☰</button>
+<nav id="nav" aria-label="Study sections"><a href="#study">Study</a><a href="#explore">Selection</a><a href="#validation">Validation</a><a href="#reconstruction">Reconstruction</a><a href="#replay">Replay</a><a href="#evidence">Data</a></nav>
+<a class="repo" href="https://github.com/kauroy1994/imagine-tools" aria-label="GitHub repository"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.7 11.7 0 0 1 6 0C17.3 5 18.3 5.4 18.3 5.4c.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub ↗</span></a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<div class="intro"><div class="kicker"><i></i> Research project &nbsp; / &nbsp; Simulation QA</div>
+<h1>From Imagining<br>Questions to<br><em>Imagining Tools</em></h1>
+<p class="subtitle">Building Executable World Models for Simulation Question Answering</p>
+<p class="by">Ashraf Abdul-Muumin<sup>1</sup> &nbsp; Yuxin Zi<sup>2</sup> &nbsp; Kaushik Roy<sup>1</sup></p>
+<p class="aff"><sup>1</sup> University of Alabama &nbsp; <sup>2</sup> HPE Labs</p>
+<div class="actions"><a class="primary" href="#replay">Explore replay <span>↓</span></a><a class="secondary" href="#study">Study design</a></div></div>
+<figure class="sim" aria-label="Illustration of anticipating a question before observing the outcome">
+<div class="simtop"><span>Fig. 01 &nbsp; / &nbsp; Interactive example</span><span id="stamp">t = 0.00</span></div>
+<svg viewBox="0 0 520 302" class="field" role="img" aria-labelledby="plotTitle plotDesc">
+<title id="plotTitle">Two possible paths through a contact event</title><desc id="plotDesc">The red and teal spheres move toward one another, touch at the midpoint, and separate. This diagram illustrates the protocol and is not an evaluation case.</desc>
+<defs>
+<pattern id="grid" height="24" width="24" patternUnits="userSpaceOnUse" x="20" y="7"><path d="M0 24V0H24" fill="none" stroke="#d7dfdc" stroke-width="1.1"/></pattern>
+<radialGradient id="red" cx=".28" cy=".2" r=".85"><stop stop-color="#ffb8a7"/><stop offset=".35" stop-color="#e65454"/><stop offset=".78" stop-color="#ad1536"/><stop offset="1" stop-color="#6c0b2b"/></radialGradient>
+<radialGradient id="blue" cx=".28" cy=".2" r=".85"><stop stop-color="#dbfff0"/><stop offset=".35" stop-color="#55c5b7"/><stop offset=".78" stop-color="#007672"/><stop offset="1" stop-color="#034645"/></radialGradient>
+<radialGradient id="shade"><stop stop-color="#112d31" stop-opacity=".32"/><stop offset="1" stop-color="#112d31" stop-opacity="0"/></radialGradient>
+<g id="shadow"><ellipse cy="28" rx="42" ry="12" fill="url(#shade)"/></g>
+<marker id="ra" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#a2193a"/></marker>
+<marker id="ta" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#057573"/></marker>
+</defs>
+<rect x="20" y="7" width="480" height="288" fill="url(#grid)"/>
+<g fill="none" stroke="#8f9b98"><path d="M20 18V7H31M489 7H500V18M20 284V295H31M489 295H500V284"/><path d="M260 7V295M20 151H500" stroke-dasharray="3 6"/></g>
+<g fill="none" stroke-width="2.2" stroke-dasharray="6 6">
+<path d="M75 238L230 151 75 64" stroke="#a2193a" marker-end="url(#ra)"/>
+<path d="M445 64L290 151 445 238" stroke="#057573" marker-end="url(#ta)"/></g>
+<g fill="none" stroke="#a2193a"><circle cx="75" cy="238" r="29" opacity=".38"/><circle cx="445" cy="64" r="29" stroke="#057573" opacity=".38"/></g>
+<g id="pulse"><circle cx="260" cy="151" r="65" fill="#ffd88f" fill-opacity=".14" stroke="#bd8124" stroke-dasharray="2 5"/><path d="M260 110V74" stroke="#665538"/><text x="260" y="62" text-anchor="middle">Contact</text></g>
+<g id="ball0" transform="translate(230 151)"><use href="#shadow"/><circle r="30" fill="url(#red)"/></g>
+<g id="ball1" transform="translate(290 151)"><use href="#shadow"/><circle r="30" fill="url(#blue)"/></g>
+<g class="codeText"><text x="38" y="35" fill="#97203c">A</text><text x="469" y="274" fill="#086863">B</text></g>
+</svg>
+<div class="transport"><button aria-label="Play trajectory" id="play">▶</button><input type="range" id="time" min="0" max="1000" value="500" aria-label="Trajectory time"><button id="touch">Find contact</button></div>
+<figcaption><b>Imagined question</b> Did the objects collide?<br><b>Imagined tool</b> Compare their separation with the sum of their radii throughout the trajectory.</figcaption>
+</figure></div>
+<div class="headline"><div class="wrap claim"><span class="kicker">Central finding</span><p>An agent can specify a useful computation before it can implement it. Reconstructing rejected tools produced <strong>318 additional correct decisions</strong> across 98 questions.</p></div></div>
+<section class="wrap" id="study"><div class="kicker">Study design &nbsp; / &nbsp; Figure 1</div>
+<h2>Build the model before the question arrives.</h2>
+<p class="lead">A simulator supplies the reference outcome. The agent sees part of the scenario and can add at most <i>K</i> tools to its executable world model. Each tool is a program that predicts a state change, computes a relation, or extracts a quantity. Which operations should the agent prepare?</p>
+<div class="steps">
+<article><span>01 &nbsp; / &nbsp; Question hidden</span><h3>Imagine questions</h3><p>Anticipate one to three uses for the model. Link each proposed operation to a question that would require it.</p></article>
+<article><span>02 &nbsp; / &nbsp; Question hidden</span><h3>Imagine tools</h3><p>Specify missing computations and rank them alongside catalog tools. A new program must pass development checks to occupy its reserved position.</p></article>
+<article><span>03 &nbsp; / &nbsp; Question revealed</span><h3>Execute the fixed plan</h3><p>Apply eligible operations in order. If they leave the question unresolved, use the permitted fallback or abstain. Score the answer against the simulation.</p></article>
+</div>
+<details><summary>What changes across the four environments?</summary>
+<div class="inner"><div class="tablebox" tabindex="0" role="region" aria-label="Environments and questions, scroll horizontally if needed"><table><thead><tr><th>Environment</th><th>Questions</th><th>Groups</th><th>Known before acquisition</th><th>Prediction after revelation</th></tr></thead><tbody>
+<tr><td>Plancraft</td><td>496</td><td>324</td><td>Inventory and action</td><td>Next inventory</td></tr>
+<tr><td>ScienceWorld</td><td>194</td><td>100</td><td>Context, action and history</td><td>Next observation</td></tr>
+<tr><td>CLEVRER</td><td>200</td><td>100</td><td>Objects and partial motion</td><td>Scene property or event</td></tr>
+<tr><td>SimPhysQA</td><td>100</td><td>50</td><td>Initial motion, controller and events</td><td>Physical quantity at a specified time and branch</td></tr>
+</tbody></table></div><p>The 574 groups are trajectories, task variations or scenes. Repeated evaluations of a question share a source. The animated collision above illustrates the research problem. The tool examples below describe recorded uses.</p></div></details>
+</section>
+<section class="wrap" id="explore"><div class="kicker">RQ 01 &nbsp; / &nbsp; Tool selection</div><h2>Which tools should the agent acquire?</h2>
+<p class="lead">Frequency ranked tools by development demand and led all 12 model–environment comparisons with fallback available across positive budgets. Direct used the observation to choose tools. ImagineQ also required explicit questions. ImagineTool additionally allowed the agent to propose new programs.</p>
+<div class="panel"><div class="boxhead"><h3>Compare acquisition policies</h3><span>Tables 2, 9 &amp; 10</span></div>
+<form id="controls" class="controls"><label>Environment<select id="domain"></select></label><label>Planner<select id="model"></select></label><label>Tool budget<select id="budget"></select></label><label>Fallback<select id="gate"></select></label><label>Guidance<select id="prompt"></select></label></form>
+<div id="policyView" aria-live="polite"></div><div class="actions"><button id="csv" class="secondary">Download selection ↓</button><button id="reset" class="quiet">Reset filters</button></div>
+</div>
+<details><summary>How do budgets and response formats affect the comparison?</summary><div class="inner">
+<p>Across the six positive budgets, ImagineTool gained 1,014 correct answers over ImagineQ. Decisions with a format failure contributed +1,180. Pairs with two valid formats contributed −166. Changes between policies include more than tool use. Even with zero budget, the two recorded runs differed by 18 correct responses.</p>
+<div id="format"></div><p>Each row compares 23,760 decisions with fallback allowed. A format failure scores zero. The valid subset depends on the policies being compared. <a href="replay_results/verification.csv">Download the paired outcome matrices ↓</a></p></div></details>
+</section>
+<section class="wrap" id="validation"><div class="kicker">RQ 02 &nbsp; / &nbsp; Program validation</div><h2>What makes an imagined tool admissible?</h2>
+<p class="lead">A program must run without error, make no incorrect predictions on the probe or validation set, and answer at least three validation questions. Each proposal receives up to three attempts. Of 3,158 proposals, 30 passed, 22 ran during evaluation and four supplied the final answer.</p>
+<div class="panel"><div class="boxhead"><h3>Why 3,128 proposals were rejected</h3><span>Figure 3 &nbsp; · &nbsp; Table 8</span></div>
+<div class="controls"><label>Environment<select id="failedDomain"></select></label><label>Original planner<select id="failedModel"></select></label></div><div id="failed" aria-live="polite"></div></div>
+<details><summary>Revision, coverage and the four original uses</summary><div class="inner"><p>Of 1,745 final programs with insufficient support, 1,730 answered no validation examples. Of these, 1,698 also answered no probe examples. In 950 cases this held across all three attempts. Counting identical final source strings once per model and environment leaves 863 low-support programs among 1,667 distinct rejected programs. Lowering support to one answer would admit just 15 more final programs.</p>
+<p>Among 1,562 initial execution failures, 1,161 eventually ran without execution errors and eight passed. None of the 1,166 proposals initially lacking validation support passed under the original constructor. Codex later recovered 506 of those proposals and Qwen recovered 42.</p>
+<h4>Plancraft · Smelting</h4><p>The program checked quantities in slots I31 and I4 and preserved the remaining inventory. It answered 3 of 209 validation examples correctly and abstained on the rest.</p>
+<h4>ScienceWorld · Door states</h4><p>The program matched an open hallway door and a closed outside door to a candidate observation. It answered 3 of 146 validation examples correctly. Each of these two questions contributed two correct decisions. ImagineQ matched all four with fallback available and abstained on all four with fallback withheld.</p></div></details>
+</section>
+<section class="wrap" id="reconstruction"><div class="kicker">RQ 03 &nbsp; / &nbsp; Controlled reconstruction</div>
+<h2>Can a different implementation recover the same idea?</h2>
+<p class="lead">Two constructors received identical initial requests. We fixed the observation, imagined question, specification, development examples and admission rule. Both had up to three attempts of 8,192 output tokens each. Their later attempts used feedback on their own programs.</p>
+<div class="panel"><div class="boxhead"><h3>Paired recovery</h3><span>Tables 13–15</span></div>
+<div class="controls"><label>Environment<select id="recDomain"></select></label><label>Counting unit<select id="unit"><option value="occurrence">Proposal occurrences</option><option value="prompt">Distinct requests</option></select></label></div>
+<div id="pair" aria-live="polite"></div></div>
+<details><summary>Original planner, failure type and revision history</summary><div class="inner" id="conditions"></div></details>
+<details><summary>Why did no CLEVRER proposal pass?</summary><div class="inner"><p>We ran the final programs from 123 distinct requests per constructor on 217 validation questions, including programs that stopped at the probe. All 77 Qwen probe passers abstained throughout validation. Of 100 Codex probe passers, 98 abstained throughout and both remaining programs made an error. Lowering minimum support alone would admit none.</p><div id="clev"></div><p>These diagnostics count programs. An implementation may respond to several types of questions. The recorded outcomes do not identify how many inputs lie within the intended scope of a rule.</p></div></details>
+</section>
+<section class="wrap" id="replay"><div class="kicker">RQ 04 &nbsp; / &nbsp; Downstream replay</div>
+<h2>When does a recovered tool improve an answer?</h2>
+<p class="lead">We filled only previously vacant positions. The original choices, admitted tools and execution priorities stayed fixed. If no recovered program supplied a final answer, we retained the recorded response. This isolates the direct contribution of reconstruction.</p>
+<div class="panel replay"><div class="boxhead"><h3>Follow the same proposals into evaluation</h3><span>Tables 5, 17 &amp; 18</span></div>
+<div class="controls"><label>Constructor<select id="constructor"><option value="Codex">GPT-5.3-Codex</option><option value="Qwen">Qwen3.6-27B</option></select></label><label>Environment<select id="replayDomain"></select></label><label>Fallback<select id="fallback"></select></label></div>
+<div id="flow" aria-live="polite"></div>
+</div>
+<details open><summary>Why the denominator matters</summary><div class="inner"><p>The 3,128 rejected proposals occur in 2,926 decisions. One decision can reserve multiple positions but receives a single score. Compare the same gains across the two populations below. Both include all four environments.</p>
+<div class="controls"><label>Population<select id="scope"><option value="1">Decisions with rejections</option><option value="all">All decisions</option></select></label></div><div id="effect" aria-live="polite"></div></div></details>
+<details><summary>Fallback substitutions, unique questions and sensitivity bounds</summary><div class="inner"><div id="effects"></div><p>The replay keeps downstream predictions fixed. A tool that abstains might still provide new evidence to hosted inference. The bounds assign the worst and best possible scores to those decisions, with all other outcomes fixed. They address a different question from the bootstrap intervals.</p><p>With fallback allowed, Codex gained 288 correct decisions over Qwen and lost six (+0.339 points). With fallback withheld, it gained 388 and lost 14 (+0.450 points). Under both rules we compare paired decisions and count each once.</p></div></details>
+</section>
+<section class="wrap" id="evidence"><div class="kicker">Reproducibility &nbsp; / &nbsp; Appendices A–H</div><h2>Inspect the evidence.</h2>
+<p class="lead">The release contains anonymized policy scores, original per-attempt counts and 14 aggregate tables for reconstruction and replay. Use Python 3.10 or later to reproduce the original analysis and check the new results offline.</p>
+<div class="actions" id="reproduce"><a class="primary" href="https://github.com/kauroy1994/imagine-tools#reproduce-the-results">Reproduction guide ↗</a><a class="secondary" href="study.json.gz" download>Original study ↓</a><a href="https://github.com/kauroy1994/imagine-tools/blob/main/PROTOCOL.md">Protocol ↗</a></div>
+<details><summary>Paired uncertainty, positive controls and inference costs</summary><div class="inner">
+<p>Intervals use 10,000 paired bootstrap samples of source groups within environments. Replay preserves the observed environment weights and groups together occurrences of a request. Estimates condition on recorded model responses. Repeated decisions share the same 990 questions.</p><p>The original constructor had 2,400 output tokens per attempt. Both reconstruction models had 8,192. Among 30 previously admitted controls, Codex passed 28 and Qwen passed eight. Across 12 distinct controls these counts were 11 and three. Their original implementations remain in every replay.</p>
+<div id="cost"></div><p>Confirmed charges include controls. Eight requests carried an additional $2.04 in reservations. Early stopping and reuse affect average costs. Replay itself required no new model calls.</p></div></details>
+<div id="downloads"></div>
+<p class="note">The public checks verify aggregate accounting. The original trajectories, private request text, generated programs and case-level replay records remain private. Fresh generation and independent replay of the programs require those inputs.</p></section>
+</main><footer><div class="wrap"><a href="#top">ImagineTools &nbsp; ↑</a><span>University of Alabama &nbsp; · &nbsp; HPE Labs</span></div></footer>
+</body></html>

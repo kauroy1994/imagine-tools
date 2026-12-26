@@ -1,0 +1,5 @@
+phase,model,confirmed,unconfirmed,confirmed_usd,reserved_usd,input_tokens,output_tokens,length_stop,empty,usd_per_distinct_recovery_including_controls
+pilot,Qwen,297,0,2.5097058,0,2188054,564845,107,0,
+pilot,Codex,274,0,8.4507048,0,1570427,502776,89,7,
+8192,Qwen,4055,5,45.9099365,0.524116,35852089,11028332,173,0,0.97681
+8192,Codex,3305,3,112.7645145,1.51981,19872571,6681828,0,0,0.16906

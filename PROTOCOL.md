@@ -64,3 +64,23 @@ SHA-256 of the published gzip file: `250fa8037889ca684a5ae98b23a58aca2f689c73f8f
 The full scope averages all seven budgets. The positive scope excludes zero. The all_valid scope also excludes cases with any format failure among the four policies. Rejection contrasts are different: they condition on a rejected proposal and valid formatting in the two imagination policies only. They describe a selected population. Comparing two different plans cannot determine what the original plan would have achieved had a rejected slot been filled.
 
 To regenerate the export with the original nonpublic study directory, run `python export.py PATH_TO_STUDY`. The directory must contain results/case_outcomes.zip with cases.csv and scores.csv and data/runs/imaginetool-matrix-001/MODEL/imaginetool.sqlite for each of the three models. The exporter opens databases read-only. It overwrites the local public data bundle. No raw inputs are needed for reproduce.py.
+
+## Controlled reconstruction
+
+Each rejected proposal occupies one position in the original plan. A single decision may contain several such positions. We preserve their order, their linked imagined questions and the original specifications. Among 3,128 rejected occurrences, repeated initial requests reduce to 1,356 distinct requests. The occurrence analysis weights requests by their frequency in the study. The distinct-request analysis gives each request one vote.
+
+GPT-5.3-Codex and Qwen3.6-27B each receive the same initial request, including the same development examples. Each constructor has up to three attempts with a maximum of 8,192 output tokens per attempt. After failure, each receives feedback from its own implementation. Generation stops at the first pass. The original 2,400-token construction setting differs from this comparison. Comparisons between the two reconstruction models share a token ceiling, although the models reach that ceiling at different rates. We separately reconstruct the 30 original admissions as positive controls and retain their original implementations during replay.
+
+## Paired replay
+
+For each decision, restore the original catalog choices and admitted tools. Fill a rejected position only if the new program passes. Evaluate whether each recovered program can provide a valid answer in isolation. Then apply the original priority order. Existing operations take precedence and the first eligible generated answer wins. Preserve the recorded outcome if no recovered program supplies the final answer. Score both fallback rules separately. Under the strict rule the system abstains when it would require a fallback.
+
+A decision combines one question, one of three proposing models, one of four guidance settings and one of seven budgets. Each arm therefore has 990 × 3 × 4 × 7 = 83,160 decisions per fallback rule. The 2,926 decisions with a rejected proposal form the exposed subset. The remaining 80,234 provide a check that replay leaves unaffected decisions unchanged. The historical question-only arm, original tool-imagination arm and two reconstruction arms across both rules yield 665,280 replay labels. This total happens to equal the size of the original four-policy experiment. The two analyses share observations and use different arms.
+
+For an original decision scored either zero or one, subtract that score from the replay score. Sum the differences and divide by the number of decisions in the chosen population. Multiplying by 100 gives the percentage-point change. A decision that stays correct contributes zero even when its answer source changes. The distinct-question analysis separately counts questions that improve under at least one setting and those answered correctly for the first time across all settings.
+
+The replay intervals use 10,000 paired draws with seed 20261226, resampling source groups within each environment while preserving environment weights. Keep all repeated evaluations of a sampled source together. These intervals reflect source variation conditional on recorded completions. Sensitivity bounds instead allow hosted answers to change on decisions where a silent recovered tool could alter the evidence supplied to the fallback.
+
+## Reading the public replay tables
+
+Use one aggregation level at a time. An `all` field pools that dimension. Exposure 1 means that the original decision contained a rejection. The codes C, W, A and F denote correct, wrong, abstained and format error. Recovery attempt columns count first passes. Failure classification prioritizes loading errors, execution or output errors, wrong answers, then insufficient coverage. See [the analysis and table index](REPLAY.md) for domain breakdowns and checks.
