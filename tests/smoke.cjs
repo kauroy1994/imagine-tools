@@ -5,6 +5,8 @@ const url=process.env.SITE_URL||require('url').pathToFileURL(require('path').res
  const engine=process.argv[2]||'chromium';
  const browser=await ({firefox,webkit,chromium}[engine]||chromium).launch({headless:true,...(['chrome','msedge'].includes(engine)?{channel:engine,args:['--disable-gpu','--disable-breakpad','--no-first-run']}: {})});
  try{
+ // Keep a tab open between contexts so Edge does not exit after the last tab closes.
+ if(engine==='msedge')await browser.newPage();
  const errors=[];
  for (const [width,height] of [[1440,960],[390,844],[320,568],[768,1024],[1024,768],[1920,1080],[844,390],[1280,800],[360,740]]){
  const page=await browser.newPage({viewport:{width,height},hasTouch:width<=860,reducedMotion:width===390?'reduce':'no-preference'});
